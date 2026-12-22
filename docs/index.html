@@ -3,15 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تطبيق الكافي - نقاط بيع لأندرويد</title>
-<style>body{font-family:Tahoma,Arial,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.8;color:#3b2a1a;background:#fffaf0}h1{color:#7a4b1e}a{color:#7a4b1e}.btn{display:inline-block;background:#c9a24a;color:#3b2a1a;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold}</style>
+<title>المحاسب الكافي | نقاط بيع ومحاسبة للمحلات على أندرويد</title>
+<meta name="description" content="الكافي: برنامج نقاط بيع ومحاسبة للمحلات الصغيرة يعمل على هاتف أندرويد بلا إنترنت. البيع والإيصالات، والمخزون، والديون، والصندوق والمحافظ، والطباعة بالبلوتوث.">
+<meta name="theme-color" content="#5A3820">
+<meta property="og:title" content="المحاسب الكافي">
+<meta property="og:description" content="نقاط بيع ومحاسبة كاملة لمحلك على هاتف أندرويد، تعمل بلا إنترنت.">
+<meta property="og:image" content="https://alibarghout.github.io/Alkafi-app/img/logo.png">
+<link rel="icon" type="image/png" href="img/logo-192.png">
+<style>
+:root{--wood:#5A3820;--wood2:#3B2411;--gold:#D9B26A;--gold2:#E9C77E;--cream:#FBF7F0;--card:#FFFDF8;--ink:#2B1B10;--mut:#7A6650;--line:#E9DCC8;--ok:#5E7A3A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.8;font-size:17px}
+a{color:var(--wood)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+/* الشريط العلوي */
+.nav{position:sticky;top:0;z-index:20;background:rgba(59,36,17,.92);backdrop-filter:blur(8px);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:#fff;text-decoration:none}
+.nav .brand img{width:38px;height:38px}
+.nav .links{margin-inline-start:auto;display:flex;gap:22px;font-size:15px}
+.nav .links a{color:#f3e6cf;text-decoration:none}
+.nav .links a:hover{color:var(--gold2)}
+.nav .dl{background:var(--gold);color:var(--wood2);border-radius:22px;padding:6px 16px;font-weight:700;text-decoration:none;font-size:15px}
+/* الواجهة */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1100px 520px at 85% -10%,#7A4B23 0%,transparent 60%),linear-gradient(160deg,#5A3820 0%,#3B2411 70%)}
+.hero:after{content:"";position:absolute;inset:auto -10% -1px -10%;height:90px;background:var(--cream);border-radius:50% 50% 0 0/100% 100% 0 0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:120px}
+.hero h1{font-size:50px;line-height:1.25;margin:0 0 6px;color:var(--gold2)}
+.hero .sub{font-size:22px;font-weight:700;margin:0 0 14px}
+.hero p.lead{font-size:18px;color:#f1e4cc;margin:0 0 26px;max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--wood2);padding:14px 26px;border-radius:14px;text-decoration:none;font-weight:800;font-size:18px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:22px;height:22px}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);box-shadow:none;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:4px 12px;font-size:14px;color:#f3e6cf}
+.phones{position:relative;height:560px}
+.phone{position:absolute;width:250px;border-radius:34px;background:#1d130a;padding:9px;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08) inset}
+.phone img{border-radius:26px;width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;background:#fff}
+.phones .p1{right:8%;top:0;z-index:2;animation:float 6s ease-in-out infinite}
+.phones .p2{left:2%;top:70px;transform:rotate(-6deg) scale(.9);opacity:.95}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+/* الأقسام */
+section{padding:70px 0}
+.sec-h{text-align:center;max-width:720px;margin:0 auto 40px}
+.sec-h .k{display:inline-block;color:var(--wood);background:#F3E6CC;border-radius:20px;padding:2px 14px;font-size:14px;font-weight:700;margin-bottom:8px}
+.sec-h h2{font-size:34px;margin:0 0 8px;color:var(--wood2);line-height:1.4}
+.sec-h p{color:var(--mut);margin:0}
+/* ما يميّزه */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.wc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.wc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(90,56,32,.12)}
+.wc .ic{width:52px;height:52px;border-radius:14px;background:linear-gradient(160deg,var(--wood),var(--wood2));color:var(--gold2);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.wc .ic svg{width:28px;height:28px}
+.wc h3{margin:0 0 6px;font-size:20px;color:var(--wood2)}
+.wc p{margin:0;color:#5b4936;font-size:16px}
+/* الشاشات */
+.shots{background:linear-gradient(180deg,#F4EBDD,#FBF7F0)}
+.gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 26px}
+.gal figure{flex:0 0 230px;margin:0;scroll-snap-align:center;text-align:center}
+.gal .phone{position:static;width:230px}
+.gal figcaption{margin-top:12px;font-weight:700;color:var(--wood2)}
+.gal figcaption span{display:block;font-weight:400;font-size:14px;color:var(--mut);line-height:1.6}
+.hint-scroll{color:var(--mut);font-size:14px}.garr{display:flex;justify-content:center;align-items:center;gap:16px}.garr button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--wood);font-size:26px;line-height:1;cursor:pointer}.garr button:hover{background:#F3E6CC}
+/* المميزات */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.fc h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:19px;color:var(--wood2)}
+.fc h3 i{width:34px;height:34px;border-radius:10px;background:#F3E6CC;color:var(--wood);display:inline-flex;align-items:center;justify-content:center;font-style:normal}
+.fc h3 i svg{width:20px;height:20px}
+.fc ul{margin:0;padding:0 18px 0 0;color:#4d3c2b;font-size:16px}
+.fc li{margin:3px 0}
+/* التنزيل */
+.dls{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto}
+.dlc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;text-align:center}
+.dlc .ic{width:64px;height:64px;border-radius:18px;background:linear-gradient(160deg,var(--wood),var(--wood2));color:var(--gold2);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.dlc .ic svg{width:34px;height:34px}
+.dlc h3{margin:0 0 6px;font-size:22px;color:var(--wood2)}
+.dlc p{color:#5b4936;margin:0 0 18px;font-size:16px}
+/* الخطوات */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.st{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px;position:relative}
+.st:before{counter-increment:s;content:counter(s);position:absolute;top:-18px;right:22px;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--wood2);font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.st h3{margin:8px 0 6px;color:var(--wood2);font-size:19px}
+.st p{margin:0;color:#5b4936;font-size:16px}
+/* الخصوصية والدعوة */
+.cta{background:linear-gradient(160deg,#5A3820,#3B2411);color:#fff;border-radius:28px;padding:44px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+.cta img{width:96px;height:96px}
+.cta h2{margin:0 0 6px;color:var(--gold2);font-size:28px}
+.cta p{margin:0;color:#f1e4cc}
+footer{padding:36px 0 46px;color:var(--mut);font-size:15px;text-align:center}
+footer .en{direction:ltr;margin-top:10px;font-size:14px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.phones .p1{animation:none}html{scroll-behavior:auto}}
+@media (max-width:900px){
+ .hero .wrap{grid-template-columns:1fr;padding-top:40px;text-align:center}
+ .hero p.lead{margin-inline:auto}.btns,.chips{justify-content:center}
+ .hero h1{font-size:40px}
+ .phones{height:470px;max-width:380px;margin:0 auto;width:100%}
+ .phone{width:210px}.phones .p1{right:6%}.phones .p2{left:0}
+ .why,.feat,.steps{grid-template-columns:1fr 1fr}
+ .cta{grid-template-columns:1fr;text-align:center}.cta img{margin:0 auto}
+ .nav .links{display:none}.nav .dl{margin-inline-start:auto}
+}
+@media (max-width:600px){.dls{grid-template-columns:1fr}.why,.feat,.steps{grid-template-columns:1fr}.sec-h h2{font-size:27px}body{font-size:16px}.cta{padding:30px 22px}}
+</style>
 </head>
 <body>
-<h1>الكافي</h1>
-<p>برنامج نقاط بيع للمحلات الصغيرة، يعمل على هاتف أندرويد دون إنترنت: البيع والإيصالات، والأصناف والمخزون، والزبائن والديون، والصناديق والمحافظ، والطباعة على طابعة بلوتوث، والنسخ الاحتياطي إلى Google Drive.</p>
-<p><a class="btn" href="https://github.com/alibarghout/Alkafi-app/releases/download/apk-latest/Alkafi.apk">تنزيل التطبيق</a></p>
-<p><a href="privacy.html">سياسة الخصوصية</a></p>
-<p>للتواصل: <a href="mailto:ali.m.barghout@gmail.com">ali.m.barghout@gmail.com</a></p>
-<p style="direction:ltr;text-align:left">Alkafi: an offline point-of-sale app for Android. <a href="privacy.html">Privacy Policy</a></p>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="#"><img src="img/logo-192.png" alt="">المحاسب الكافي</a>
+ <nav class="links"><a href="#why">ما يميّزه</a><a href="#screens">الشاشات</a><a href="#features">المميزات</a><a href="#download">التنزيل</a></nav>
+ <a class="dl" href="#download">تنزيل</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+ <div>
+  <h1>المحاسب الكافي</h1>
+  <p class="sub">نقاط بيع ومحاسبة كاملة لمحلك، في هاتفك.</p>
+  <p class="lead">بِع واطبع الإيصال، وتابع المخزون والديون والصندوق والمحافظ، واعرف ربحك الحقيقي كل يوم. على هاتف أندرويد أو على الحاسوب، دون إنترنت، وبياناتك تبقى عندك.</p>
+  <div class="btns">
+   <a class="btn" href="https://github.com/alibarghout/Alkafi-app/releases/download/apk-latest/Alkafi.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>نسخة الموبايل</a>
+   <a class="btn ghost" href="https://github.com/alibarghout/Alkafi-app/releases/download/apk-latest/Alkafi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>تطبيق الحاسوب</a>
+  </div>
+  <div class="chips"><span class="chip">بلا إنترنت</span><span class="chip">عربي بالكامل</span><span class="chip">طابعة بلوتوث</span><span class="chip">باركود بالكاميرا</span><span class="chip">المحافظ الإلكترونية</span></div>
+ </div>
+ <div class="phones">
+  <div class="phone p2"><img src="img/02_sale.webp" alt="شاشة البيع في الكافي"></div>
+  <div class="phone p1"><img src="img/01_home.webp" alt="الشاشة الرئيسية في الكافي: مبيعات اليوم والربح"></div>
+ </div>
+</div></div>
+
+<section id="why"><div class="wrap">
+ <div class="sec-h reveal"><span class="k">ما يميّزه</span><h2>أكثر من كاشير: محاسب كامل في جيبك</h2><p>صُمّم للمحلات الصغيرة والبقالات والسوبرماركت، ولطريقة البيع والدفع في فلسطين.</p></div>
+ <div class="why">
+  <div class="wc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01"/><path d="M3 3l18 18"/></svg></div><h3>يعمل دون إنترنت</h3><p>البيع والطباعة والحسابات كلها على الهاتف نفسه. انقطاع الشبكة أو الكهرباء لا يوقف محلك.</p></div>
+  <div class="wc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>بياناتك ملكك</h3><p>لا خوادم ولا حساب على الإنترنت. البيانات على هاتفك وحده، والنسخة الاحتياطية مشفّرة برمز المدير.</p></div>
+  <div class="wc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>ربحك الحقيقي</h3><p>تكلفة كل صنف بالمتوسط المرجّح، فترى الربح الإجمالي والصافي بعد المصاريف، والمركز المالي لمحلك في أي لحظة.</p></div>
+  <div class="wc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M16 15h2"/></svg></div><h3>النقد والمحافظ معاً</h3><p>نقداً، أو بنك فلسطين، أو جوال باي، أو بال باي، أو آجل، أو فاتورة مقسّمة بين النقد والمحفظة. كل مبلغ في مكانه.</p></div>
+  <div class="wc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg></div><h3>الديون بواتساب</h3><p>كل زبون برصيده وكشف حسابه، ورسالة تذكير ودّية جاهزة ترسلها بواتساب، وإيصال البيع يصل الزبون صورة.</p></div>
+  <div class="wc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3 6H3z"/><path d="M12 9v12M7 21h10"/></svg></div><h3>بالوزن وبالكرتونة</h3><p>بيع بالكيلو والغرام، وبالحبة أو الكرتونة، وسعر جملة للتاجر، وتنبيه قبل انتهاء الصلاحية ونفاد الكمية.</p></div>
+ </div>
+</div></section>
+
+<section id="screens" class="shots"><div class="wrap">
+ <div class="sec-h reveal"><span class="k">من داخل التطبيق</span><h2>شاشات واضحة بخط كبير، تُستعمل بيد واحدة</h2><p>الصور من التطبيق نفسه ببيانات متجر تجريبي.</p></div>
+ <div class="gal" id="gal">
+  <figure><div class="phone"><img loading="lazy" src="img/01_home.webp" alt=""></div><figcaption>الرئيسية<span>مبيعات اليوم والربح والنقد في الدرج</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="img/02_sale.webp" alt=""></div><figcaption>البيع<span>بحث أو مسح الباركود، والسلة بمجموعها</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="img/03_pay.webp" alt=""></div><figcaption>الدفع<span>نقداً أو محفظة أو آجل، والباقي يُحسب وحده</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="img/04_receipt.webp" alt=""></div><figcaption>الإيصال<span>طباعة بلوتوث أو صورة بواتساب</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="img/05_items.webp" alt=""></div><figcaption>الأصناف<span>الكمية والسعر، والنافد والقليل بلونه</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="img/06_debts.webp" alt=""></div><figcaption>الديون<span>ما لك عند كل زبون وكشف حسابه</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="img/07_reports.webp" alt=""></div><figcaption>التقارير<span>اليوم والأسبوع والشهر والأكثر مبيعاً</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="img/08_cash.webp" alt=""></div><figcaption>الصندوق والمحافظ<span>النقد في الدرج والمحافظ وإغلاق الوردية</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="img/09_more.webp" alt=""></div><figcaption>المزيد<span>كل أدوات المحل في شبكة واحدة</span></figcaption></figure>
+ </div>
+ <div class="garr"><button type="button" aria-label="السابق" data-g="1">&#8250;</button><span class="hint-scroll">اسحب لرؤية بقية الشاشات</span><button type="button" aria-label="التالي" data-g="-1">&#8249;</button></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+ <div class="sec-h reveal"><span class="k">كل ما يحتاجه المحل</span><h2>المميزات</h2><p>كل ميزة لا تحتاجها تستطيع إخفاءها من الإعدادات، فيبقى التطبيق بسيطاً.</p></div>
+ <div class="feat">
+  <div class="fc reveal"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></i>البيع</h3><ul><li>بحث بالاسم أو مسح الباركود بالكاميرا</li><li>خصم وعروض أسعار وسعر جملة</li><li>المرتجع وتعليق الفاتورة</li><li>صوت عند إتمام البيع</li></ul></div>
+  <div class="fc reveal"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg></i>الإيصال والطباعة</h3><ul><li>طابعة بلوتوث 58 أو 80 مم</li><li>إيصال صورة يُرسل بواتساب</li><li>شعار المتجر وبياناته على الفاتورة</li></ul></div>
+  <div class="fc reveal"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/></svg></i>المخزون والشراء</h3><ul><li>الأصناف بأقسامها وصورها</li><li>فواتير الشراء وأوامر الشراء للمورد</li><li>الجرد بالمسح، والمخزن الخارجي</li><li>تنبيه الصلاحية ونقص الكمية</li></ul></div>
+  <div class="fc reveal"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6"/></svg></i>الزبائن والموردون</h3><ul><li>رصيد كل زبون ومورد وكشف حسابه</li><li>استلام الدفعات والتذكير بواتساب</li><li>الشيكات بمواعيدها</li><li>الاسم والرقم من جهات الاتصال</li></ul></div>
+  <div class="fc reveal"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/></svg></i>المال والحسابات</h3><ul><li>الصندوق والمحافظ والتحويل بينها</li><li>فتح الوردية وإغلاقها بعدّ النقد</li><li>المصاريف، والربح والمركز المالي</li><li>الشركاء والمسحوبات وختام السنة</li></ul></div>
+  <div class="fc reveal"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></i>الموظفون والأمان</h3><ul><li>بائعون برموز وصلاحيات لكل واحد</li><li>الدوام والإجازات والرواتب والسلف</li><li>رمز المدير للعمليات الحساسة</li><li>نسخة احتياطية مشفّرة ترسلها إلى Google Drive أو واتساب</li></ul></div>
+ </div>
+</div></section>
+
+<section id="download" style="padding-bottom:30px"><div class="wrap">
+ <div class="sec-h reveal"><span class="k">التنزيل</span><h2>اختر نسختك</h2><p>الحسابات نفسها في النسختين. تبدأ بتجربة مجانية 14 يوماً بكل الميزات (حتى 50 صنفاً و100 فاتورة)، ثم تفعّل ترخيصك من داخل البرنامج.</p></div>
+ <div class="dls">
+  <div class="dlc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>نسخة الموبايل</h3><p>تطبيق أندرويد يُثبَّت على الهاتف، بطباعة بلوتوث وباركود بالكاميرا. التحديثات تصلك تنبيهاً داخل التطبيق.</p><a class="btn" href="https://github.com/alibarghout/Alkafi-app/releases/download/apk-latest/Alkafi.apk">تنزيل نسخة الموبايل</a></div>
+  <div class="dlc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>تطبيق الحاسوب</h3><p>ملف واحد يفتح في متصفح Chrome أو Edge على الحاسوب، بشاشات أوسع وتقارير مفصّلة وتصدير Excel. ضعه في مجلد ثابت ولا تنقله بعد ذلك.</p><a class="btn" href="https://github.com/alibarghout/Alkafi-app/releases/download/apk-latest/Alkafi.html">تنزيل تطبيق الحاسوب</a></div>
+ </div>
+</div></section>
+
+<section id="start" style="padding-top:20px"><div class="wrap">
+ <div class="sec-h reveal"><span class="k">البداية</span><h2>جاهز في دقائق</h2></div>
+ <div class="steps">
+  <div class="st reveal"><h3>نزّل نسختك</h3><p>على الهاتف: افتح الملف وثبّته، وإن سأل الهاتف اسمح بالتثبيت من هذا المصدر. على الحاسوب: افتح الملف في Chrome أو Edge.</p></div>
+  <div class="st reveal"><h3>جهّز متجرك</h3><p>اسم المتجر والنقد في الدرج والمحافظ والأصناف، خطوة خطوة. أو استعد نسخة احتياطية سابقة.</p></div>
+  <div class="st reveal"><h3>ابدأ البيع</h3><p>بِع واطبع الإيصال، وتابع ربحك وديونك من أول يوم.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+ <div class="cta reveal">
+  <img src="img/logo-192.png" alt="">
+  <div><h2>المحاسب الكافي</h2><p>لا يرسل بياناتك أو بيانات زبائنك إلى أي خادم. اقرأ <a href="privacy.html" style="color:var(--gold2)">سياسة الخصوصية</a>، ولأي سؤال راسلنا على <a href="mailto:ali.m.barghout@gmail.com" style="color:var(--gold2)">ali.m.barghout@gmail.com</a>.</p></div>
+  <a class="btn" href="#download">التنزيل</a>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div><a href="privacy.html">سياسة الخصوصية</a> · للتواصل: <a href="mailto:ali.m.barghout@gmail.com">ali.m.barghout@gmail.com</a></div>
+ <div class="en">Alkafi: an offline point-of-sale and accounting app for small shops, for Android phones and computers. Your data stays on your device. <a href="privacy.html">Privacy Policy</a></div>
+</div></footer>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});})();
+document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){var g=document.getElementById('gal');g.scrollBy({left:+b.dataset.g*250,behavior:'smooth'});};});
+</script>
 </body>
 </html>
