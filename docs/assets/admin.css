@@ -152,3 +152,6 @@ a{color:var(--wood)}
  .lbox{margin-left:0}
  .ph h2{font-size:25px}
 }
+
+/* القسم 264: خانة التاريخ تبقى يوم/شهر/سنة بترتيبها الصحيح داخل الصفحة العربية */
+input[type=date]{direction:ltr;text-align:right;unicode-bidi:plaintext}

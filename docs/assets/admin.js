@@ -22,6 +22,9 @@ function b64ToAb(s){var t=atob(s),a=new Uint8Array(t.length);for(var i=0;i<t.len
 function get(o,p){return p.split('.').reduce(function(x,k){return x==null?undefined:x[k];},o);}
 function set(o,p,v){var a=p.split('.'),x=o;for(var i=0;i<a.length-1;i++){if(x[a[i]]==null||typeof x[a[i]]!=='object')x[a[i]]={};x=x[a[i]];}x[a[a.length-1]]=v;}
 function clone(x){return JSON.parse(JSON.stringify(x));}
+/* القسم 264: التاريخ يُكتب «24 ديسمبر 2026» لا 2026-12-24، لأن الأخير ينقلب في الصفحة العربية فيظهر 24-12-2026 */
+var AR_M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function fdate(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?(+m[3])+' '+AR_M[+m[2]-1]+' '+m[1]:esc(s||'');}
 function fmt(iso){try{var d=new Date(iso);return d.toLocaleString('ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short'});}catch(e){return iso;}}
 
 /* ---------- التشفير ---------- */
@@ -164,7 +167,7 @@ var PAGES={
  sections:{n:'الأقسام وترتيبها',i:'menu',g:'اللوحة',d:'رتّب أقسام الرئيسية، وأخفِ ما لا تريده، واكتب اسمه في القائمة العلوية (اتركه فارغاً ليبقى خارج القائمة).',
    f:[{t:'list',k:'sections',l:'أقسام الصفحة الرئيسية',noAdd:1,noDel:1,title:function(x){return esc(x.name)+(x.show===false?'<small>مخفي</small>':'')+(x.nav?'<small>في القائمة: '+esc(x.nav)+'</small>':'');},f:[{t:'toggle',k:'show',l:'يظهر على الموقع'},{t:'text',k:'nav',l:'اسمه في القائمة العلوية',h:'اتركه فارغاً فلا يظهر في القائمة.'}]}]},
  ann:{n:'الإعلانات',i:'bell',g:'المحتوى',d:'شريط ذهبي أعلى كل صفحات الموقع. يظهر أول إعلان فعّال في تاريخه، ويختفي وحده بعد تاريخ النهاية.',
-   f:[{t:'list',k:'announcements',l:'الإعلانات',addL:'إعلان جديد',add:{show:true,text:'',button:'',link:'',start:'',end:''},title:function(x){return esc(x.text||'إعلان')+(x.show===false?'<small>مخفي</small>':'')+(x.end?'<small>حتى '+esc(x.end)+'</small>':'');},f:ANN}]},
+   f:[{t:'list',k:'announcements',l:'الإعلانات',addL:'إعلان جديد',add:{show:true,text:'',button:'',link:'',start:'',end:''},title:function(x){return esc(x.text||'إعلان')+(x.show===false?'<small>مخفي</small>':'')+(x.end?'<small>حتى '+fdate(x.end)+'</small>':'');},f:ANN}]},
  hero:{n:'الواجهة',i:'star',g:'المحتوى',d:'أول ما يراه الزائر: العنوان والأزرار وصور الحاسوب والهاتف المتحركة.',
    f:[{t:'group',k:'hero',l:'النصوص',f:[{t:'text',k:'badge',l:'الشارة الصغيرة'},{t:'text',k:'title',l:'العنوان الكبير'},{t:'text',k:'subtitle',l:'العنوان الفرعي'},{t:'area',k:'lead',l:'الفقرة',r:2},{t:'grid',f:[{t:'text',k:'btn1',l:'زر الموبايل'},{t:'text',k:'btn1sub',l:'تحته'},{t:'text',k:'btn2',l:'زر الحاسوب'},{t:'text',k:'btn2sub',l:'تحته'}]},{t:'lines',k:'checks',l:'العلامات تحت الأزرار'}]},
      {t:'group',k:'hero',l:'الصور المتحركة',f:[{t:'imgs',k:'desktopSlides',l:'صور شاشة الحاسوب',mw:1440,h:'بعرض الحاسوب (1440×860 تقريباً).'},{t:'imgs',k:'phoneSlides',l:'صور شاشة الهاتف',mw:600,h:'بطول الهاتف (390×844 تقريباً).'},{t:'num',k:'slideSeconds',l:'ثوانٍ بين الصورة والتالية'}]},
@@ -194,7 +197,7 @@ var PAGES={
  faq:{n:'الأسئلة الشائعة',i:'chat',g:'المساعدة',f:[{t:'group',k:'faq',l:'رأس القسم',f:[{t:'grid',f:[{t:'text',k:'kicker',l:'الكلمة الصغيرة'},{t:'text',k:'title',l:'العنوان'}]}]},
    {t:'list',k:'faq.items',l:'الأسئلة',addL:'سؤال',add:{q:'',a:''},title:function(x){return esc(x.q);},f:[{t:'text',k:'q',l:'السؤال'},{t:'area',k:'a',l:'الجواب',r:3}]}]},
  news:{n:'الأخبار',i:'bell',g:'المحتوى',d:'تظهر أحدث ثلاثة في الرئيسية، والباقي بزر «عرض كل الأخبار». الخبر يختفي وحده بعد تاريخ النهاية.',f:[{t:'group',k:'news',l:'رأس القسم',f:[{t:'grid',f:[{t:'text',k:'kicker',l:'الكلمة الصغيرة'},{t:'text',k:'title',l:'العنوان'}]}]},
-   {t:'list',k:'news.posts',l:'الأخبار',filter:1,addL:'خبر جديد',add:function(){return {show:true,date:new Date().toISOString().slice(0,10),tag:'',title:'',text:'',img:'',link:'',start:'',end:''};},title:function(x){return esc(x.title||'خبر')+'<small>'+esc(x.date||'')+'</small>'+(x.show===false?'<small>مخفي</small>':'');},
+   {t:'list',k:'news.posts',l:'الأخبار',filter:1,addL:'خبر جديد',add:function(){return {show:true,date:new Date().toISOString().slice(0,10),tag:'',title:'',text:'',img:'',link:'',start:'',end:''};},title:function(x){return esc(x.title||'خبر')+'<small>'+fdate(x.date||'')+'</small>'+(x.show===false?'<small>مخفي</small>':'');},
     f:[{t:'toggle',k:'show',l:'يظهر على الموقع'},{t:'grid',f:[{t:'date',k:'date',l:'التاريخ'},{t:'text',k:'tag',l:'التصنيف',ph:'تحديث، عرض، إرشاد…'}]},{t:'text',k:'title',l:'العنوان'},{t:'area',k:'text',l:'النص',r:3},{t:'img',k:'img',l:'صورة (اختيارية)',mw:1200,wide:1,clear:1},{t:'url',k:'link',l:'رابط «اقرأ المزيد» (اختياري)'},{t:'grid',f:[{t:'date',k:'start',l:'يظهر من (اختياري)'},{t:'date',k:'end',l:'يختفي بعد (اختياري)'}]}]}]},
  contact:{n:'تواصل معنا',i:'mail',g:'المحتوى',d:'رقم واتساب لا يُكتب في الموقع: يظهر زراً ورمز QR فقط.',f:[{t:'group',k:'contact',l:'القسم',f:[{t:'grid',f:[{t:'text',k:'kicker',l:'الكلمة الصغيرة'},{t:'text',k:'title',l:'العنوان'}]},{t:'area',k:'text',l:'الوصف',r:2},{t:'text',k:'email',l:'البريد الإلكتروني',ltr:1},{t:'text',k:'whatsapp',l:'رقم واتساب بالصيغة الدولية',ltr:1,ph:'970XXXXXXXXX',h:'أرقام فقط، يبدأ بـ 970 أو 972.'},{t:'text',k:'whatsappText',l:'الرسالة الجاهزة عند فتح واتساب'},{t:'toggle',k:'showQr',l:'إظهار رمز QR'}]},
    {t:'group',k:'footer',l:'التذييل',f:[{t:'area',k:'text',l:'سطر التذييل',r:2}]}]},
